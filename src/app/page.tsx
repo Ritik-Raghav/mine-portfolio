@@ -25,15 +25,16 @@ function Out({ href, children, main = false }: { href: string; children: ReactNo
 
 /**
  * Asks for well over the pixels the screen needs. A copy made at exactly the shown size
- * would be off by a few pixels, and squeezing it to fit blurs small text.
+ * would be off by a few pixels, and squeezing it to fit blurs small text. On a phone one side is
+ * enlarged, so the text in it can be read.
  */
 const SIZES = "(max-width: 620px) 140vw, (max-width: 1280px) and (min-resolution: 1.5dppx) 140vw, (min-resolution: 1.5dppx) 1700px, (max-width: 1280px) 188vw, 2400px";
 
-function Shot({ title, src, alt }: { title: string; src: StaticImageData; alt: string }) {
+function Shot({ title, src, alt, right = false }: { title: string; src: StaticImageData; alt: string; right?: boolean }) {
   return (
     <figure className={`${s.window} notch`}>
       <figcaption>{title}</figcaption>
-      <div className={s.screen}><Image src={src} alt={alt} sizes={SIZES} quality={90} /></div>
+      <div className={`${s.screen} ${right ? s.right : ""}`}><Image src={src} alt={alt} sizes={SIZES} quality={90} /></div>
     </figure>
   );
 }
@@ -106,7 +107,7 @@ export default function Page() {
             <Shot title="animatrix" src={animatrix} alt="Animatrix's home page, asking what the next video is about, with two videos in production below" />
           </Case>
           <Case of={HELIXA} links={<><Out href={HELIXA.link} main>open the app</Out><Out href={HELIXA.code}>code</Out></>}>
-            <Shot title="app.helixacruises.com" src={helixa} alt="Helixa's sign-in page beside a photo of a cruise ship at dusk" />
+            <Shot right title="app.helixacruises.com" src={helixa} alt="Helixa's sign-in page beside a photo of a cruise ship at dusk" />
           </Case>
           <h3 className={s.minor}>smaller things on github</h3>
           <ul className={s.table}>
