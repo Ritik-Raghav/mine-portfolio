@@ -173,10 +173,6 @@
   .navCta { display: none; }
   .sky { min-width: 104px; }
   .under { margin-top: -10px; }
-  .screen { aspect-ratio: 3 / 2; }
-  .right { aspect-ratio: 1; }
-  .screen img, .screen video { height: 100%; object-fit: cover; object-position: left top; }
-  .right img { object-position: right top; }
   .orderBar { grid-template-columns: 1fr; }
   .log { min-height: 6.2em; }
   .log li:nth-last-child(n + 3) { display: none; }
